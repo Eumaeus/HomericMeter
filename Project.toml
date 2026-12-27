@@ -1,0 +1,28 @@
+name = "HomericMeter"
+uuid = "88d4db5c-ae95-4ca9-9ced-a94becf5d99e"
+version = "0.1.0"
+
+[deps]
+CitableBase = "d6f014bd-995c-41bd-9893-703339864534"
+CitableCorpus = "cf5ac11a-93ef-4a1a-97a3-f6af101603b5"
+CitableText = "41e66566-473b-49d4-85b7-da83b66615d8"
+CiteEXchange = "e2e9ead3-1b6c-4e96-b95f-43e6ab899178"
+SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
+Unicode = "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5"
+
+[compat]
+CitableBase = "10.4"
+CitableCorpus = "0.13"
+CitableText = "0.16"
+CiteEXchange = "0.10"
+SHA = "0.7"
+TOML = "1"
+Unicode = "1"
+julia = "1.10"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

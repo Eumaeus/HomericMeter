@@ -1,0 +1,1303 @@
+{
+  "reference_repository": "https://github.com/epilanthanomai/hexameter",
+  "reference_revision": "be6aaaaaf0988d872d101e209579236409d102db",
+  "counts": {
+    "lines": 127,
+    "reference_paths": 386,
+    "julia_candidates": 171,
+    "scanned": 125,
+    "preliminary_equal": 127,
+    "best_equal": 127,
+    "identical_path_sets": 57,
+    "omitted_redundant_reference_paths": 139,
+    "caesura_equal": 127,
+    "caesura_equal_before_ignoring_trailing_punctuation": 127,
+    "reference_caesura_at_trailing_punctuation": 0,
+    "reference_second_half_starts_with_punctuation": 18
+  },
+  "unexpected_lines": 0,
+  "differences": [
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.1",
+      "text": "μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|+--|++|+--|.+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.2",
+      "text": "οὐλομένην, ἣ μυρί' Ἀχαιοῖς ἄλγε' ἔθηκε ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|++|+--|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.3",
+      "text": "πολλὰς δ' ἰφθίμους ψυχὰς Ἄϊδι προΐαψεν",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|++|++|+--|+--|++"
+        },
+        {
+          "cost": 15,
+          "scansion": "++|++|+--|++|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "++|++|++|+--|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "++|++|+--|++|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "++|++|+--|+--|++|++"
+        },
+        {
+          "cost": 45,
+          "scansion": "++|++|++|+--|+--|++"
+        },
+        {
+          "cost": 45,
+          "scansion": "++|++|+--|++|+--|++"
+        },
+        {
+          "cost": 46,
+          "scansion": "++|++|+--|+--|++|++"
+        },
+        {
+          "cost": 60,
+          "scansion": "++|++|++|+--|+--|++"
+        },
+        {
+          "cost": 60,
+          "scansion": "++|++|+--|++|+--|++"
+        },
+        {
+          "cost": 61,
+          "scansion": "++|++|+--|+--|++|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.5",
+      "text": "οἰωνοῖσί τε πᾶσι , Διὸς δ' ἐτελείετο βουλή ,",
+      "omitted_redundant_reference_paths": [],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.6",
+      "text": "ἐξ οὗ δὴ τὰ πρῶτα διαστήτην ἐρίσαντε",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|++|+--|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.7",
+      "text": "Ἀτρεΐδης τε ἄναξ ἀνδρῶν καὶ δῖος Ἀχιλλεύς .",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|+--|++|++|+--|++"
+        },
+        {
+          "cost": 16,
+          "scansion": "+.+|+--|++|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.8",
+      "text": "τίς τ' ἄρ σφωε θεῶν ἔριδι ξυνέηκε μάχεσθαι ;",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "++|+--|+--|++|.+--|++"
+        },
+        {
+          "cost": 32,
+          "scansion": "++|++|.+--|++|.+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.9",
+      "text": "Λητοῦς καὶ Διὸς υἱός · ὃ γὰρ βασιλῆϊ χολωθεὶς",
+      "omitted_redundant_reference_paths": [],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.10",
+      "text": "νοῦσον ἀνὰ στρατὸν ὄρσε κακήν , ὀλέκοντο δὲ λαοί ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.11",
+      "text": "οὕνεκα τὸν Χρύσην ἠτίμασεν ἀρητῆρα",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|++|++|+--|++|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+--|++|++|+--|++|++"
+        },
+        {
+          "cost": 46,
+          "scansion": "+--|++|++|+--|++|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.12",
+      "text": "Ἀτρεΐδης · ὃ γὰρ ἦλθε θοὰς ἐπὶ νῆας Ἀχαιῶν",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 16,
+          "scansion": "+.+|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+.+|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.13",
+      "text": "λυσόμενός τε θύγατρα φέρων τ' ἀπερείσι' ἄποινα ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.14",
+      "text": "στέμματ' ἔχων ἐν χερσὶν ἑκηβόλου Ἀπόλλωνος",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 17,
+          "scansion": "+--|++|+--|+--|++|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.15",
+      "text": "χρυσέῳ ἀνὰ σκήπτρῳ , καὶ λίσσετο πάντας Ἀχαιούς ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 17,
+          "scansion": "+.--|++|++|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.16",
+      "text": "Ἀτρεΐδα δὲ μάλιστα δύω , κοσμήτορε λαῶν ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|+--|+--|++|+--|++"
+        },
+        {
+          "cost": 16,
+          "scansion": "+.+|+--|+--|++|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "+--|+--|+--|++|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+.+|+--|+--|++|+--|++"
+        },
+        {
+          "cost": 45,
+          "scansion": "+--|+--|+--|++|+--|++"
+        },
+        {
+          "cost": 46,
+          "scansion": "+.+|+--|+--|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.17",
+      "text": "Ἀτρεΐδαι τε καὶ ἄλλοι ἐϋκνήμιδες Ἀχαιοί ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 17,
+          "scansion": "+--|+--|+--|++|+--|++"
+        },
+        {
+          "cost": 18,
+          "scansion": "+.+|+--|+--|++|+--|++"
+        },
+        {
+          "cost": 32,
+          "scansion": "+--|+--|+--|++|+--|++"
+        },
+        {
+          "cost": 33,
+          "scansion": "+.+|+--|+--|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.18",
+      "text": "ὑμῖν μὲν θεοὶ δοῖεν Ὀλύμπια δώματ' ἔχοντες",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "++|+.+|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.19",
+      "text": "ἐκπέρσαι Πριάμοιο πόλιν , εὖ δ' οἴκαδ' ἱκέσθαι ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|+--|+--|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.20",
+      "text": "παῖδα δ' ἐμοὶ λύσαιτε φίλην , τὰ δ' ἄποινα δέχεσθαι ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|++|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.21",
+      "text": "ἁζόμενοι Διὸς υἱὸν ἑκηβόλον Ἀπόλλωνα .",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|+--|+--|+--|++|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.24",
+      "text": "ἀλλ' οὐκ Ἀτρεΐδῃ Ἀγαμέμνονι ἥνδανε θυμῷ ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 16,
+          "scansion": "++|+.+|+--|+--|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "++|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "++|+.+|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.25",
+      "text": "ἀλλὰ κακῶς ἀφίει , κρατερὸν δ' ἐπὶ μῦθον ἔτελλε ·",
+      "omitted_redundant_reference_paths": [],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.27",
+      "text": "ἢ νῦν δηθύνοντ' ἢ ὕστερον αὖτις ἰόντα ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|++|++|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.28",
+      "text": "μή νύ τοι οὐ χραίσμῃ σκῆπτρον καὶ στέμμα θεοῖο ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 18,
+          "scansion": "+--|++|++|++|++|.++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.29",
+      "text": "τὴν δ' ἐγὼ οὐ λύσω · πρίν μιν καὶ γῆρας ἔπεισιν",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|++|++|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.30",
+      "text": "ἡμετέρῳ ἐνὶ οἴκῳ ἐν Ἄργεϊ τηλόθι πάτρης",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 17,
+          "scansion": "+--|+--|+--|+.+|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.33",
+      "text": "ὣς ἔφατ' , ἔδεισεν δ' ὃ γέρων καὶ ἐπείθετο μύθῳ ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 31,
+          "scansion": "+--|++|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.34",
+      "text": "βῆ δ' ἀκέων παρὰ θῖνα πολυφλοίσβοιο θαλάσσης ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "++|.+--|+--|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.36",
+      "text": "Ἀπόλλωνι ἄνακτι , τὸν ἠΰκομος τέκε Λητώ ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.37",
+      "text": "κλῦθί μευ ἀργυρότοξ' , ὃς Χρύσην ἀμφιβέβηκας",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|+--|++|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.38",
+      "text": "Κίλλάν τε ζαθέην Τενέδοιό τε ἶφι ἀνάσσεις ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "++|++|.+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.40",
+      "text": "ἢ εἰ δή ποτέ τοι κατὰ πίονα μηρί' ἔκηα",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.41",
+      "text": "ταύρων ἠδ' αἰγῶν , τὸ δέ μοι κρήηνον ἐέλδωρ ·",
+      "omitted_redundant_reference_paths": [],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.42",
+      "text": "τίσειαν Δαναοὶ ἐμὰ δάκρυα σοῖσι βέλεσσιν .",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "++|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.43",
+      "text": "ὣς ἔφατ' εὐχόμενος , τοῦ δ' ἔκλυε Φοῖβος Ἀπόλλων ,",
+      "omitted_redundant_reference_paths": [],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.45",
+      "text": "τόξ' ὤμοισιν ἔχων ἀμφηρεφέα τε φαρέτρην ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 30,
+          "scansion": "++|+--|++|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.47",
+      "text": "αὐτοῦ κινηθέντος · ὃ δ' ἤϊε νυκτὶ ἐοικώς .",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|++|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.48",
+      "text": "ἕζετ' ἔπειτ' ἀπάνευθε νεῶν , μετὰ δ' ἰὸν ἕηκε ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+--|+--|++|.+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.49",
+      "text": "δεινὴ δὲ κλαγγὴ γένετ' ἀργυρέοιο βιοῖο ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "++|++|+--|++|.+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.51",
+      "text": "αὐτὰρ ἔπειτ' αὐτοῖσι βέλος ἐχεπευκὲς ἐφιεὶς",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 30,
+          "scansion": "+--|++|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.53",
+      "text": "ἐννῆμαρ μὲν ἀνὰ στρατὸν ᾤχετο κῆλα θεοῖο ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 17,
+          "scansion": "++|+--|+--|+--|++|.++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.54",
+      "text": "τῇ δεκάτῃ δ' ἀγορὴν δὲ καλέσσατο λαὸν Ἀχιλλεύς ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.55",
+      "text": "τῷ γὰρ ἐπὶ φρεσὶ θῆκε θεὰ λευκώλενος Ἥρη ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|+--|+--|++|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "+--|+--|+--|++|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+--|+--|++|.++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.56",
+      "text": "κήδετο γὰρ Δαναῶν , ὅτι ῥα θνήσκοντας ὁρᾶτο .",
+      "omitted_redundant_reference_paths": [],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.59",
+      "text": "Ἀτρεΐδη νῦν ἄμμε παλιμπλαγχθέντας ὀΐω",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|++|+--|++|+--|++"
+        },
+        {
+          "cost": 16,
+          "scansion": "+.+|++|+--|++|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "+--|++|+--|++|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+.+|++|+--|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.60",
+      "text": "ἂψ ἀπονοστήσειν , εἴ κεν θάνατόν γε φύγοιμεν ,",
+      "omitted_redundant_reference_paths": [],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.63",
+      "text": "ἢ καὶ ὀνειροπόλον , καὶ γάρ τ' ὄναρ ἐκ Διός ἐστιν ,",
+      "omitted_redundant_reference_paths": [],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.66",
+      "text": "αἴ κέν πως ἀρνῶν κνίσης αἰγῶν τε τελείων",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|++|++|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.67",
+      "text": "βούλεται ἀντιάσας ἡμῖν ἀπὸ λοιγὸν ἀμῦναι .",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|+--|++|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.70",
+      "text": "ὃς ᾔδη τά τ' ἐόντα τά τ' ἐσσόμενα πρό τ' ἐόντα ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 30,
+          "scansion": "++|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.71",
+      "text": "καὶ νήεσσ' ἡγήσατ' Ἀχαιῶν Ἴλιον εἴσω",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|++|+--|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.72",
+      "text": "ἣν διὰ μαντοσύνην , τήν οἱ πόρε Φοῖβος Ἀπόλλων ·",
+      "omitted_redundant_reference_paths": [],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.73",
+      "text": "ὅ σφιν ἐὺ φρονέων ἀγορήσατο καὶ μετέειπεν ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "++|+--|.+--|+--|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+--|++|.+--|+--|+--|++"
+        },
+        {
+          "cost": 32,
+          "scansion": "+--|+--|+--|+--|++|.++"
+        },
+        {
+          "cost": 48,
+          "scansion": "++|+--|.+--|+--|++|.++"
+        },
+        {
+          "cost": 48,
+          "scansion": "+--|++|.+--|+--|++|.++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.74",
+      "text": "ὦ Ἀχιλεῦ κέλεαί με Διῒ φίλε μυθήσασθαι",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|+--|+--|+--|++|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+--|+--|+--|+--|++|++"
+        },
+        {
+          "cost": 32,
+          "scansion": "+--|++|.+--|+--|++|++"
+        },
+        {
+          "cost": 47,
+          "scansion": "+--|++|.+--|+--|++|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.75",
+      "text": "μῆνιν Ἀπόλλωνος ἑκατηβελέταο ἄνακτος ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 30,
+          "scansion": "+--|++|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.76",
+      "text": "τοὶ γὰρ ἐγὼν ἐρέω · σὺ δὲ σύνθεο καί μοι ὄμοσσον",
+      "omitted_redundant_reference_paths": [],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.78",
+      "text": "ἦ γὰρ ὀΐομαι ἄνδρα χολωσέμεν , ὃς μέγα πάντων",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.79",
+      "text": "Ἀργείων κρατέει καί οἱ πείθονται Ἀχαιοί ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 17,
+          "scansion": "++|++|.++|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.83",
+      "text": "ἐν στήθεσσιν ἑοῖσι · σὺ δὲ φράσαι εἴ με σαώσεις .",
+      "omitted_redundant_reference_paths": [],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.86",
+      "text": "οὐ μὰ γὰρ Ἀπόλλωνα Διῒ φίλον , ᾧ τε σὺ Κάλχαν",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|++|+--|+--|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "+--|++|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.87",
+      "text": "εὐχόμενος Δαναοῖσι θεοπροπίας ἀναφαίνεις ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|+--|++|.+--|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+--|+--|++|.+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.90",
+      "text": "συμπάντων Δαναῶν , οὐδ' ἢν Ἀγαμέμνονα εἴπῃς ,",
+      "omitted_redundant_reference_paths": [],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.92",
+      "text": "καὶ τότε δὴ θάρσησε καὶ ηὔδα μάντις ἀμύμων ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|++|+--|++|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+--|++|+--|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.94",
+      "text": "ἀλλ' ἕνεκ' ἀρητῆρος ὃν ἠτίμησ' Ἀγαμέμνων ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|++|+--|++|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "+--|++|+--|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.95",
+      "text": "οὐδ' ἀπέλυσε θύγατρα καὶ οὐκ ἀπεδέξατ' ἄποινα ,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.98",
+      "text": "πρίν γ' ἀπὸ πατρὶ φίλῳ δόμεναι ἑλικώπιδα κούρην",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.99",
+      "text": "ἀπριάτην ἀνάποινον , ἄγειν θ' ἱερὴν ἑκατόμβην",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.100",
+      "text": "ἐς Χρύσην · τότε κέν μιν ἱλασσάμενοι πεπίθοιμεν .",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:1.201",
+      "text": "καί μιν φωνήσας ἔπεα πτερόεντα προσηύδα ·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|++|+--|+--|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "++|++|++|.+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:2.772",
+      "text": "κεῖτ' ἀπομηνίσας Ἀγαμέμνονι ποιμένι λαῶν",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|++|+--|+--|+--|++"
+        },
+        {
+          "cost": 15,
+          "scansion": "+--|+--|++|+--|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "+--|++|+--|+--|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "+--|+--|++|+--|+--|++"
+        },
+        {
+          "cost": 45,
+          "scansion": "+--|++|+--|+--|+--|++"
+        },
+        {
+          "cost": 45,
+          "scansion": "+--|+--|++|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg002.murray:1.1",
+      "text": "ἄνδρα μοι ἔννεπε, μοῦσα, πολύτροπον, ὃς μάλα πολλὰ",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg002.murray:14.63",
+      "text": "οἷά τε ᾧ οἰκῆϊ ἄναξ εὔθυμος ἔδωκεν,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|++|+--|++|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg002.murray:24.540",
+      "text": "κὰδ δ' ἔπεσε πρόσθε γλαυκώπιδος ὀβριμοπάτρης.",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 45,
+          "scansion": "+--|++|++|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0013.tlg002.fucex:2",
+      "text": "αὐτὴν ἠδὲ θύγατρα τανύσφυρον, ἣν Ἀιδωνεὺς",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0013.tlg002.fucex:137a",
+      "text": "τοῦτο δέ μοι σαφέως ὑποθήκατε, ὄφρα πύθωμαι,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 31,
+          "scansion": "+--|++|.+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0013.tlg004.fucex:9",
+      "text": "λήθων ἀθανάτους τε θεοὺς θνητούς τ' ἀνθρώπους.\"",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "++|+--|+--|++|++|++"
+        },
+        {
+          "cost": 32,
+          "scansion": "++|+--|++|.++|++|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0013.tlg004.fucex:110",
+      "text": "[ … ] ἄρμενον ἐν παλάμῃ· ἄμπνυτο δὲ θερμὸς ἀυτμή·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|+--|++|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0013.tlg004.fucex:173",
+      "text": "κἀγὼ τῆς ὁσίης ἐπιβήσομαι, ἧς περ Ἀπόλλων.",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "++|+--|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0013.tlg005.fucex:1",
+      "text": "\"μοῦσά μοι ἔννεπε ἔργα πολυχρύσου Ἀφροδίτης,",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 16,
+          "scansion": "+--|+--|+--|++|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+--|+--|++|+--|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+--|+--|+--|++|+--|++"
+        },
+        {
+          "cost": 33,
+          "scansion": "+--|+--|+--|+--|++|++"
+        },
+        {
+          "cost": 46,
+          "scansion": "+--|+--|++|+--|+--|++"
+        },
+        {
+          "cost": 46,
+          "scansion": "+--|+--|+--|++|+--|++"
+        },
+        {
+          "cost": 48,
+          "scansion": "+--|+--|+--|+--|++|++"
+        },
+        {
+          "cost": 63,
+          "scansion": "+--|+--|+--|+--|++|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0013.tlg005.fucex:2",
+      "text": "Κύπριδος, ἥτε θεοῖσιν ἐπὶ γλυκὺν ἵμερον ὦρσε",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "+--|+--|+--|+--|+--|++"
+        },
+        {
+          "cost": 31,
+          "scansion": "+--|++|.+--|+--|+--|++"
+        },
+        {
+          "cost": 46,
+          "scansion": "+--|++|.+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0013.tlg005.fucex:89",
+      "text": "καλόν, χρύσειον, παμποίκιλον· ὡς δὲ σελήνη",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "++|++|++|+--|+--|++"
+        },
+        {
+          "cost": 30,
+          "scansion": "++|++|++|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0013.tlg005.fucex:87",
+      "text": "εἶχε δ' ἐπιγναμπτὰς ἕλικας κάλυκάς τε φαεινάς·",
+      "omitted_redundant_reference_paths": [
+        {
+          "cost": 15,
+          "scansion": "+--|++|+--|+--|+--|++"
+        }
+      ],
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": []
+    }
+  ]
+}

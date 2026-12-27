@@ -1,0 +1,8 @@
+# Costs used by the baseline weighted scanner. Lower totals are preferred.
+version = "baseline-weights-1"
+
+[costs]
+correption = 1
+synizesis = 1
+fifth_foot_spondee = 1
+forced_lengthening = 15

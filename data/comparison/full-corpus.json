@@ -1,0 +1,93 @@
+{
+  "reference_repository": "https://github.com/epilanthanomai/hexameter",
+  "reference_revision": "be6aaaaaf0988d872d101e209579236409d102db",
+  "counts": {
+    "lines": 29166,
+    "reference_paths": 75009,
+    "julia_candidates": 40140,
+    "scanned": 28959,
+    "preliminary_equal": 29166,
+    "best_equal": 29166,
+    "identical_path_sets": 15439,
+    "omitted_redundant_reference_paths": 25814,
+    "caesura_equal": 29163,
+    "caesura_equal_before_ignoring_trailing_punctuation": 29159,
+    "reference_caesura_at_trailing_punctuation": 4,
+    "reference_second_half_starts_with_punctuation": 2682,
+    "caesura_differs_at_em_dash": 3
+  },
+  "unexpected_lines": 0,
+  "differences": [
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:2.518",
+      "text": "υἷες Ἰφίτου μεγαθύμου Ναυβολίδαο ,",
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": true,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:7.230",
+      "text": "κεῖτ' ἀπομηνίσας Ἀγαμέμνονι ποιμένι λαῶν ·",
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": true,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:13.70",
+      "text": "οὐδ' ὅ γε Κάλχας ἐστὶ θεοπρόπος οἰωνιστής ·",
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": true,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg001.allen:24.676",
+      "text": "τῷ δὲ Βρισηῒς παρελέξατο καλλιπάρῃος .",
+      "reference_second_half_starts_with_punctuation": true,
+      "reference_caesura_at_trailing_punctuation": true,
+      "unexpected": []
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg002.murray:14.282",
+      "text": "ἱέμενοι κτεῖναι—δὴ γὰρ κεχολώατο λίην—",
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": [],
+      "caesura_differs_at_em_dash": true,
+      "reference_caesurae": [
+        "+--|++|++|+--|+--|++@4"
+      ],
+      "julia_caesurae": [
+        "+--|++|++|+--|+--|++@2"
+      ]
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg002.murray:18.358",
+      "text": "ἀγροῦ ἐπ' ἐσχατιῆς—μισθὸς δέ τοι ἄρκιος ἔσται—",
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": [],
+      "caesura_differs_at_em_dash": true,
+      "reference_caesurae": [
+        "+--|+--|++|+--|+--|++@4"
+      ],
+      "julia_caesurae": [
+        "+--|+--|++|+--|+--|++@3"
+      ]
+    },
+    {
+      "urn": "urn:cts:greekLit:tlg0012.tlg002.murray:20.85",
+      "text": "νύκτας δ' ὕπνος ἔχῃσιν—ὁ γάρ τ' ἐπέλησεν ἁπάντων,",
+      "reference_second_half_starts_with_punctuation": false,
+      "reference_caesura_at_trailing_punctuation": false,
+      "unexpected": [],
+      "caesura_differs_at_em_dash": true,
+      "reference_caesurae": [
+        "++|+--|+--|+--|+--|++@6"
+      ],
+      "julia_caesurae": [
+        "++|+--|+--|+--|+--|++@4"
+      ]
+    }
+  ],
+  "note": "Summary of the full corpus. Listed differences are limited to caesura differences; per-line details for the pilot are in pilot.json."
+}
