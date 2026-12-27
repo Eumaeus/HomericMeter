@@ -54,7 +54,7 @@ A `#!citerelations` block contains any number of triples, one per line, with no 
 ```text
 #!citerelations
 urn:cts:greekLit:tlg0012.tlg001.allen.meter:1.1.a1#urn:cite2:homericmeter:metricalRelations.v1:analysisOf#urn:cts:greekLit:tlg0012.tlg001.allen:1.1
-urn:cite2:homericmeter:boundaries.v1:tlg0012_tlg001_allen_1#urn:cite2:homericmeter:metricalRelations.v1:annotates#urn:cts:greekLit:tlg0012.tlg001.allen.syll:1.1.a1.foot1.syl1
+urn:cite2:homericmeter:boundaries.v1:tlg0012_tlg001_allen_1#urn:cite2:homericmeter:metricalRelations.v1:annotates#urn:cts:greekLit:tlg0012.tlg001.allen.syll:1.1.a1.foot1.syl2
 ```
 
 The first and third fields identify the subject and object. Each can be a CTS URN or a CITE2 URN identifying an object in a collection. The middle field is a CITE2 URN identifying a relationship type. All relationship types in this project belong to `urn:cite2:homericmeter:metricalRelations.v1:`, the **Metrical Relations** collection, whose objects have `urn`, `label`, and `description` fields. Every poem's output includes the same collection so that each file is self-contained. Readers combine all `#!citerelations` blocks in a file.
