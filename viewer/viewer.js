@@ -167,9 +167,13 @@
         if (p && state.corpus.works.has(p.work)) result.add(p.work);
       }
       if (!f.catalogs.length && !f.passages.length) {
-        for (const r of f.relations.slice(0, 1)) {
-          const p = C.locate(r[0]);
-          if (p && state.corpus.works.has(p.work)) result.add(p.work);
+        const relations = f.citeRelations?.length ? f.citeRelations : f.relations;
+        for (const r of relations) {
+          const p = [C.locate(r[0]), C.locate(r[2])].find(x => x && state.corpus.works.has(x.work));
+          if (p) {
+            result.add(p.work);
+            break;
+          }
         }
       }
     }
@@ -749,6 +753,44 @@
       pd.append(ul);
     } else pd.append(el('p', 'muted', 'No metrical phenomena are recorded for this candidate.'));
     details.append(pd);
+
+    if (c.citeRelations.length) {
+      const rd = el('details', 'cite-relations');
+      rd.append(el('summary', null, `CITE Relations (${c.citeRelations.length})`));
+      let rendered = false;
+      rd.addEventListener('toggle', () => {
+        if (!rd.open || rendered) return;
+        rendered = true;
+        const wrapper = el('div', 'relations-scroll');
+        const table = el('table');
+        const thead = el('thead');
+        const tr = el('tr');
+        for (const h of ['Subject', 'Relation', 'Object']) tr.append(el('th', null, h));
+        thead.append(tr);
+        table.append(thead);
+        const tbody = el('tbody');
+        for (const r of c.citeRelations) {
+          const row = el('tr');
+          for (const [label, urn, description] of [
+            [r.subjectLabel, r.subject, ''],
+            [r.label, r.relation, r.description],
+            [r.objectLabel, r.object, '']
+          ]) {
+            const td = el('td');
+            td.title = urn;
+            td.append(el('div', 'relation-label', label));
+            if (description) td.append(el('div', 'muted small', description));
+            if (label !== urn) td.append(el('code', 'relation-urn', urn));
+            row.append(td);
+          }
+          tbody.append(row);
+        }
+        table.append(tbody);
+        wrapper.append(table);
+        rd.append(wrapper);
+      });
+      details.append(rd);
+    }
     card.append(details);
   }
 

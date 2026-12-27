@@ -194,16 +194,51 @@ end
         @test counts.lines == 4
         content = read(path, String)
 
-        # Load with the Julia CITE libraries.
-        lib = CitableBase.fromcex(content, CitableTextCorpus; delimiter="#")
-        @test length(lib) == sum(length(b.lines) for b in HM.cex_blocks(HM.read_cex(path), "ctsdata"))
+        # CiteEXchange.jl 0.10 does not recognize the #!citerelation header.
+        # Load the remaining blocks with the Julia CITE libraries.
+        bs = HM.read_cex(path)
+        @test_throws DomainError CiteEXchange.blocks(content)
+        @test_throws DomainError CitableBase.fromcex(content, CitableTextCorpus; delimiter="#")
+        without_relations = join([join(["#!" * b.name, b.lines...], "\n") for b in bs if b.name != "citerelation"], "\n\n")
+        @test length(CiteEXchange.blocks(without_relations)) == length(bs) - 1
+        lib = CitableBase.fromcex(without_relations, CitableTextCorpus; delimiter="#")
+        @test length(lib) == sum(length(b.lines) for b in HM.cex_blocks(bs, "ctsdata"))
         foot = CitableBase.urncontains(CtsUrn("$ILIAD.syll:1.1.a1.foot1"), lib)
         @test [CitableCorpus.text(p) for p in foot] == ["μη", "νι", "να"]
-        bs = HM.read_cex(path)
         for row in only(HM.cex_blocks(bs, "ctscatalog")).lines[2:end]
             @test CitableBase.fromcex(row, CatalogedText; delimiter="#") isa CatalogedText
         end
-        @test_logs (:warn, r"deprecated") CiteEXchange.blocks(content)
+
+        for file in readdir(dir; join=true)
+            lines = split(read(file, String), '\n')
+            for n in 2:length(lines)
+                if startswith(lines[n], "#!")
+                    @test isempty(lines[n-1])
+                    n > 2 && @test !isempty(lines[n-2])
+                end
+            end
+        end
+        cts = HM.cex_blocks(bs, "ctsdata")
+        expected_texts = ["", ".tok", ".syll", ".quant", ".feet", ".half", ".meter"]
+        @test length(cts) == length(expected_texts)
+        for (b, suffix) in zip(cts, expected_texts)
+            @test !isempty(b.lines)
+            @test all(row -> first(HM.split_cts(first(split(row, '#'; limit=2)))) == ILIAD * suffix, b.lines)
+        end
+
+        @test occursin("\n\n#!citerelation\n", content)
+        @test isempty(HM.cex_blocks(bs, "relations"))
+        relations = HM.cite_relations(bs)
+        @test !isempty(relations)
+        @test all(r -> startswith(r[2], HM.RELATION_COLLECTION_URN) &&
+                       any(d -> d["urn"] == r[2], HM.cited_records(bs)[1]["metricalRelations"]), relations)
+        @test count(row -> startswith(row, HM.RELATION_COLLECTION_URN * "#Metrical Relations#"),
+                    only(HM.cex_blocks(bs, "citecollections")).lines) == 1
+        for (file, _, left, right) in HM.INDEXES
+            index = only(HM.cex_blocks(HM.read_cex(joinpath(dir, file * ".cex")), file)).lines
+            @test first(index) == "$left#$right"
+            @test all(row -> length(split(row, '#'; keepempty=true)) == 2, index)
+        end
 
         index = only(HM.cex_blocks(HM.read_cex(joinpath(dir, "token_syllable.cex")), "token_syllable")).lines
         third = "$ILIAD.syll:1.1.a1.foot1.syl3"
@@ -223,8 +258,9 @@ end
 
         # A selection containing only unscanned lines is still valid.
         mktempdir() do empty
-            write_analysis(empty, iliad, [analyze("1.113")])
+            empty_path = write_analysis(empty, iliad, [analyze("1.113")])
             @test validate_output(empty).candidates == 0
+            @test length(HM.cex_blocks(HM.read_cex(empty_path), "ctsdata")) == 2
         end
 
         # Detect corrupted serialized data.
@@ -238,6 +274,27 @@ end
         @test_throws ArgumentError validate_output(dir)
         write(indexpath, original_index)
         @test validate_output(dir) == counts
+
+        # Validate relationship definitions and the grouping of CTS passages.
+        write(path, replace(content, "#$(HM.relation_urn("analysisOf"))#" => "#$(HM.relation_urn("undefined"))#"))
+        @test_throws ArgumentError validate_output(dir)
+        write(path, replace(content, "\n#!ctsdata\n$ILIAD.tok:" => "\n$ILIAD.tok:"; count=1))
+        @test_throws ArgumentError validate_output(dir)
+        write(path, content)
+        @test validate_output(dir) == counts
+    end
+end
+
+@testset "CITE Relations reader" begin
+    r = HM.relation_urn("annotates")
+    a = "urn:cite2:homericmeter:phenomena.v1:p1"
+    b = "urn:cite2:hmt:vaimg.v1:VA012RN_0013@0.0611,0.2252,0.4675,0.0901"
+    c = "$ILIAD:1.1"
+    triples = HM.cite_relations(HM.parse_cex("#!citerelation\n$a#$r#$c\n\n#!citerelation\n$c#$r#$b\n"))
+    @test triples == [(a, r, c), (c, r, b)]
+    for row in ("$a#$r", "$a#$r#$c#extra", "invalid#$r#$c", "$a#$c#$c",
+                "$a#urn:cite2:homericmeter:metricalRelations.v1:#$c", "$a#$r#")
+        @test_throws ArgumentError HM.cite_relations(HM.parse_cex("#!citerelation\n$row\n"))
     end
 end
 

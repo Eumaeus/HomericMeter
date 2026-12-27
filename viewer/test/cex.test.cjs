@@ -103,3 +103,43 @@ test('bundled viewer data matches the committed pilot files', () => {
     assert.equal(f.content, fs.readFileSync(path.join(root, expected[i]), 'utf8'));
   });
 });
+
+test('reads separate CTS blocks and multiple CITE Relations blocks', () => {
+  const content = fs.readFileSync(path.join(root, 'test/fixtures/iliad-1.1/analysis.cex'), 'utf8');
+  const f = C.parseCEX(content);
+  assert.equal(content.split('\n').filter(l => l === '#!ctsdata').length, 7);
+  assert.deepEqual(f.warnings, []);
+  assert.equal(f.collections.get('metricalRelations').length, 7);
+
+  const relation = 'urn:cite2:homericmeter:metricalRelations.v1:annotates';
+  const extra = [
+    'urn:cite2:homericmeter:phenomena.v1:p1',
+    relation,
+    'urn:cite2:hmt:vaimg.v1:VA012RN_0013@0.0611,0.2252,0.4675,0.0901'
+  ];
+  const multiple = C.parseCEX(content + '\n#!citerelation\n' + extra.join('#') + '\n');
+  assert.deepEqual(multiple.citeRelations.at(-1), extra);
+  assert.equal(multiple.citeRelations.length, f.citeRelations.length + 1);
+
+  // The viewer must use the new relations even when alignment records are absent.
+  f.collections.delete('alignments');
+  const c = C.defaultCandidate(C.buildCorpus([f]).lines.get(iliad + '1.1'));
+  assert.equal(c.links.size, 5);
+  assert.equal(c.feet.size, c.syllables.length);
+  assert.equal(c.quantities.size, c.syllables.length);
+
+  const legacy = C.parseCEX(content.replace('\n#!citerelation\n', '\n#!relations\n')
+    .replaceAll('metricalRelations', 'relationTypes'));
+  assert.deepEqual(legacy.relations, f.relations);
+  assert.deepEqual(legacy.warnings, []);
+});
+
+test('rejects malformed CITE Relations', () => {
+  const a = iliad + '1.1';
+  const r = 'urn:cite2:homericmeter:metricalRelations.v1:analysisOf';
+  for (const row of [`${a}#${r}`, `${a}#${r}#${a}#extra`, `invalid#${r}#${a}`,
+                     `${a}#${a}#${a}`, `${a}#urn:cite2:homericmeter:metricalRelations.v1:#${a}`,
+                     `${a}#${r}#`]) {
+    assert.throws(() => C.parseCEX('#!citerelation\n' + row + '\n', 'bad.cex'), /bad\.cex, line 2/);
+  }
+});

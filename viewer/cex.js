@@ -70,7 +70,7 @@
     if (content.charCodeAt(0) === 0xfeff) content = content.slice(1);
     const file = {
       name, catalogs: [], licenses: [], passages: [], collections: new Map(),
-      relations: [], warnings: [], analysisLines: new Set()
+      relations: [], citeRelations: [], warnings: [], analysisLines: new Set()
     };
     const rows = content.split('\n');
     let block = null;
@@ -143,11 +143,33 @@
         if (fields.length !== 2) fail('index record must have two fields.');
         file.relations.push([fields[0], INDEXES[block], fields[1]]);
         useful++;
+      } else if (block === 'citerelation') {
+        const fields = row.split('#');
+        if (fields.length !== 3) fail('relation record must have three fields.');
+        const isCiteObject = u => {
+          const m = /^urn:cite2:[^:\s]+:[^:.\s@,\-]+(?:\.[^:.\s@,\-]+)?:([^:\s@.,\-]+(?:-[^:\s@.,\-]+)?)(?:@([^@\s]+))?$/u.exec(u);
+          return !!m && (m[2] === undefined || (!m[1].includes('-') && m[1] !== 'null'));
+        };
+        for (const u of [fields[0], fields[2]]) {
+          if (!isCiteObject(u) && !/^urn:cts:[^:\s]+:[^:\s]+:\S*$/u.test(u)) {
+            fail(`invalid relation endpoint ${u}.`);
+          }
+        }
+        if (!isCiteObject(fields[1])) fail(`invalid relationship type ${fields[1]}.`);
+        file.citeRelations.push([fields[0], fields[1], fields[2]]);
+        const prefix = 'urn:cite2:homericmeter:metricalRelations.v1:';
+        if (fields[1].startsWith(prefix)) {
+          const type = fields[1].slice(prefix.length);
+          if (LINK_TYPES.has(type)) file.relations.push([fields[0], type, fields[2]]);
+        }
+        useful++;
       } else if (block === 'relations') {
+        // Previously generated pilot files used this header and collection.
         const fields = row.split('#');
         if (fields.length !== 3) fail('relation record must have three fields.');
         const type = fields[1].startsWith('urn:cite2:homericmeter:relationTypes.v1:')
           ? fields[1].slice(fields[1].lastIndexOf(':') + 1) : fields[1];
+        file.citeRelations.push([fields[0], fields[1], fields[2]]);
         if (LINK_TYPES.has(type)) file.relations.push([fields[0], type, fields[2]]);
         useful++;
       } else if (block === 'citerelationset') {
@@ -237,7 +259,8 @@
       c = {
         urn: u, id: loc.analysis, info: null, syllables: new Map(),
         boundaries: [], phenomena: [], alignments: [], links: new Map(), reverse: new Map(),
-        nuclei: new Map(), feet: new Map(), quantities: new Map(), halves: []
+        nuclei: new Map(), feet: new Map(), quantities: new Map(), halves: [],
+        citeRelations: [], citeRelationKeys: new Set()
       };
       candidates.set(u, c);
       l.candidates.push(c);
@@ -302,7 +325,7 @@
       for (const [collection, records] of f.collections) {
         for (const r of records) {
           const lu = recordLine(collection, r);
-          if (collection === 'runs' || collection === 'relationTypes') continue;
+          if (collection === 'runs' || collection === 'metricalRelations' || collection === 'relationTypes') continue;
           if (collection !== 'tokens' && collection !== 'diagnostics' && !accepted(lu, i)) continue;
           if (!lu) continue;
           const loc = locate(lu);
@@ -387,7 +410,54 @@
       }
     });
 
+    // Keep all typed relations for inspection, including annotation relations.
+    const definitions = new Map();
+    const annotations = new Map();
+    for (const f of files) {
+      for (const [collection, records] of f.collections) {
+        for (const r of records) {
+          if (collection === 'metricalRelations' || collection === 'relationTypes') definitions.set(r.urn, r);
+          else if (r.urn) annotations.set(r.urn, r);
+        }
+      }
+    }
+    function relationCandidate(u) {
+      const start = u.split('-')[0];
+      const loc = locate(start);
+      if (loc?.candidate) return candidates.get(loc.candidate);
+      const annotation = annotations.get(u);
+      const owner = annotation && locate(annotation.candidate);
+      return owner?.candidate ? candidates.get(owner.candidate) : undefined;
+    }
+    function describe(u) {
+      if (passages.has(u)) return passages.get(u);
+      const annotation = annotations.get(u);
+      if (annotation?.label) return annotation.label;
+      const loc = locate(u);
+      if (loc?.layer === 'syll' && loc.foot && !loc.position) return `Foot ${loc.foot}`;
+      return u;
+    }
+    files.forEach((f, i) => {
+      for (const [a, r, b] of f.citeRelations || []) {
+        const c = relationCandidate(a) || relationCandidate(b);
+        if (!c) continue;
+        const loc = locate(c.urn);
+        if (f.analysisLines.size && !accepted(loc.line, i)) continue;
+        const key = JSON.stringify([a, r, b]);
+        if (c.citeRelationKeys.has(key)) continue;
+        c.citeRelationKeys.add(key);
+        const definition = definitions.get(r);
+        c.citeRelations.push({
+          subject: a, relation: r, object: b,
+          subjectLabel: describe(a), objectLabel: describe(b),
+          label: definition?.label || r.slice(r.lastIndexOf(':') + 1),
+          description: definition?.description || ''
+        });
+      }
+    });
+
     for (const c of candidates.values()) {
+      delete c.citeRelationKeys;
       // Alignments provide the same links if a partial export omits relations.
       if (!c.links.size) for (const a of c.alignments) link(c, a.token, a.syllable);
       c.syllables = Array.from(c.syllables.values()).sort((a, b) => a.foot - b.foot || a.position - b.position);
