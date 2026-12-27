@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Homeric Meter — Reader</title>
+  <link rel="stylesheet" href="viewer.css">
+  <script src="cex.js" defer></script>
+  <script src="pilot-data.js" defer></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">— ˘ ˘</span>
+      <div>
+        <h1>Homeric Meter</h1>
+        <p>Read the poems, word by word and foot by foot</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="open-files" class="primary" type="button" title="Replace the current data with local CEX files">Open CEX files</button>
+      <button id="add-files" type="button" title="Combine local CEX files with the current data">Add CEX files</button>
+      <button id="toggle-data" type="button" aria-expanded="false" aria-controls="data-panel">Data &amp; files</button>
+    </div>
+    <input id="open-input" type="file" accept=".cex" multiple hidden>
+    <input id="add-input" type="file" accept=".cex" multiple hidden>
+    <input id="folder-input" type="file" webkitdirectory directory multiple hidden>
+  </header>
+
+  <section id="data-panel" class="data-panel" hidden aria-label="Data and files">
+    <div class="data-panel-inner">
+      <div>
+        <h2>Local CEX data</h2>
+        <p><strong>Open CEX files</strong> replaces the current data. <strong>Add CEX files</strong> combines files with it, for example an original text and its separate token file. An <code>analysis.cex</code> file contains everything needed for its lines. Files stay on your device.</p>
+        <div class="inline-actions">
+          <button id="open-folder" type="button">Open folder</button>
+          <button id="restore-pilot" type="button">Restore bundled pilot</button>
+          <label class="drop-mode">When dropping files
+            <select id="drop-mode">
+              <option value="replace">Replace current data</option>
+              <option value="add">Add to current data</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div>
+        <h2>Loaded files</h2>
+        <ul id="file-list" class="file-list"></ul>
+        <div id="warnings"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Poem and line navigation">
+      <label class="field">Poem
+        <select id="work-select"></select>
+      </label>
+      <p id="work-meta" class="work-meta"></p>
+      <label id="book-field" class="field">Book
+        <select id="book-select"></select>
+      </label>
+      <label class="field">Search
+        <input id="search" type="search" placeholder="Greek text or line number" autocomplete="off">
+      </label>
+      <label class="field">Show
+        <select id="filter">
+          <option value="all">All lines</option>
+          <option value="scanned">Scanned lines</option>
+          <option value="unscanned">Unscanned or no analysis</option>
+          <option value="multiple">Multiple candidates</option>
+          <option value="tied">Tied candidates</option>
+          <option value="review">Needs review</option>
+        </select>
+      </label>
+      <div class="list-heading">
+        <span id="result-count"></span>
+        <button id="toggle-list" class="mobile-only" type="button" aria-expanded="false" aria-controls="line-browser">Browse lines</button>
+      </div>
+      <div id="line-browser">
+        <ol id="line-list" class="line-list"></ol>
+        <div class="list-pages">
+          <button id="list-prev" type="button" aria-label="Previous page of line list">‹</button>
+          <span id="list-page"></span>
+          <button id="list-next" type="button" aria-label="Next page of line list">›</button>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <div class="reading-toolbar">
+        <form id="jump-form" class="jump">
+          <button id="prev" type="button" aria-label="Previous line">← <span>Previous</span></button>
+          <label for="jump" class="sr-only">Go to line</label>
+          <input id="jump" type="text" placeholder="Go to line, e.g. 1.113" autocomplete="off">
+          <button type="submit">Go</button>
+          <button id="next" type="button" aria-label="Next line"><span>Next</span> →</button>
+        </form>
+        <label class="view-size">Lines shown
+          <select id="view-size">
+            <option value="1">1</option>
+            <option value="3">3</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+      </div>
+      <p id="jump-error" class="error" role="alert" hidden></p>
+
+      <div class="legend" aria-label="Legend">
+        <span><b class="mark primary-break">‖</b> Primary caesura</span>
+        <span><b class="mark caesura">C</b> Caesura</span>
+        <span><b class="mark diaeresis">D</b> Metrical diaeresis</span>
+        <span><b class="quantity-legend">—</b> Long</span>
+        <span><b class="quantity-legend">˘</b> Short</span>
+        <span class="legend-help">Hover over or select a word or syllable to see its links.</span>
+      </div>
+
+      <div id="reader"></div>
+      <footer>
+        <p id="footer-license"></p>
+        <p>Use the left and right arrow keys to move between lines. Press Escape to clear a selection.</p>
+      </footer>
+    </main>
+  </div>
+  <div id="drop-overlay" class="drop-overlay" hidden><div id="drop-message">Drop CEX files or folders to open them</div></div>
+  <noscript><p>This reader requires JavaScript.</p></noscript>
+</body>
+</html>

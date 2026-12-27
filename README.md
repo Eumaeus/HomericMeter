@@ -15,4 +15,8 @@ julia --project=. -e 'using Pkg; Pkg.test()'
 
 See [the pilot documentation](docs/pilot.md) for data conventions, comparison results, and limitations.
 
+## Offline viewer
+
+Open [viewer/index.html](viewer/index.html) in a web browser to read the bundled pilot data or load other CEX files. No build step or internet connection is required. See [the viewer documentation](viewer/README.md) for details.
+
 The scanner is based on the weighted method of [epilanthanomai/hexameter](https://github.com/epilanthanomai/hexameter). That repository has no license file; none of its code or data is included here.
