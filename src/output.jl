@@ -18,7 +18,9 @@ const RELATION_TYPES = [
     "annotates" => "Annotation record describes a text passage",
 ]
 
-relation_urn(name) = "urn:cite2:homericmeter:relationTypes.v1:$name"
+const RELATION_COLLECTION = "metricalRelations"
+const RELATION_COLLECTION_URN = "urn:cite2:homericmeter:metricalRelations.v1:"
+relation_urn(name) = RELATION_COLLECTION_URN * name
 
 const COLLECTIONS = [
     "runs" => ["label", "sourceFile", "sourceSha256", "tokenFile", "tokenSha256", "codeVersion", "codeSha256", "rulesVersion", "weightsVersion", "weights", "normalizationVersion", "candidateRetention", "timestamp"],
@@ -31,7 +33,7 @@ const COLLECTIONS = [
     "phenomena" => ["label", "candidate", "kind", "status", "subtype", "tokens", "syllables", "rule", "explanation"],
     "decisions" => ["label", "target", "selected", "status", "source", "reason", "timestamp"],
     "diagnostics" => ["label", "target", "severity", "code", "message"],
-    "relationTypes" => ["label", "description"],
+    "metricalRelations" => ["label", "description"],
 ]
 
 function write_row(io::IO, values)
@@ -78,13 +80,19 @@ function license_string(t::HomericText)
     isempty(t.licenses) ? "Unspecified" : join(t.licenses, " ; ")
 end
 
+"""Start a CEX block, separating it from preceding content with one blank line."""
+function write_block_header(io::IO, name::AbstractString)
+    position(io) > 0 && println(io)
+    println(io, "#!", name)
+end
+
 function write_header(io::IO, t::HomericText, name::AbstractString)
-    println(io, "#!cexversion\n3.0\n")
-    println(io, "#!citelibrary")
+    write_block_header(io, "cexversion")
+    println(io, "3.0")
+    write_block_header(io, "citelibrary")
     write_row(io, ["name", name])
     write_row(io, ["urn", "urn:cite2:homericmeter:library.v1:$(text_id(t))"])
     write_row(io, ["license", license_string(t)])
-    println(io)
 end
 
 const INDEXES = [
@@ -201,13 +209,14 @@ function write_analysis(outdir::AbstractString, t::HomericText, analyses::Vector
     mainpath = joinpath(outdir, "analysis.cex")
     open(mainpath, "w") do io
         write_header(io, t, "Homeric Meter: $(t.catalog.work)")
-        println(io, "#!citecollections")
+        write_block_header(io, "citecollections")
         println(io, "URN#Description#Labelling property#Ordering property#License")
         for (name, _) in COLLECTIONS
             base = "urn:cite2:homericmeter:$name.v1"
-            write_row(io, [base * ":", "Homeric Meter $name", base * ".label:", "", license])
+            description = name == RELATION_COLLECTION ? "Metrical Relations" : "Homeric Meter $name"
+            write_row(io, [base * ":", description, base * ".label:", "", license])
         end
-        println(io, "#!citeproperties")
+        write_block_header(io, "citeproperties")
         println(io, "Property#Label#Type#Authority list")
         for (name, fields) in COLLECTIONS
             base = "urn:cite2:homericmeter:$name.v1"
@@ -216,29 +225,26 @@ function write_analysis(outdir::AbstractString, t::HomericText, analyses::Vector
                 write_row(io, [base * ".$f:", f, property_type(f), ""])
             end
         end
-        println(io)
         for (name, fields) in COLLECTIONS
             rows = get(cw.rows, name, Vector{String}[])
-            if name == "relationTypes"
-                rows = [["urn:cite2:homericmeter:relationTypes.v1:$r", r, desc] for (r, desc) in RELATION_TYPES]
+            if name == RELATION_COLLECTION
+                rows = [[relation_urn(r), r, desc] for (r, desc) in RELATION_TYPES]
             end
             isempty(rows) && continue
-            println(io, "#!citedata")
+            write_block_header(io, "citedata")
             write_row(io, ["urn", fields...])
             for row in rows
                 write_row(io, row)
             end
-            println(io)
         end
-        println(io, "#!relations")
+        write_block_header(io, "citerelations")
         for (a, r, b) in relations
             write_row(io, [a, relation_urn(r), b])
         end
-        println(io)
 
         # The current cite-architecture.js reader does not stop at unrelated blocks.
         # Keep the catalog and all CTS passages together at the end of the file.
-        println(io, "#!ctscatalog")
+        write_block_header(io, "ctscatalog")
         println(io, "urn#citationScheme#groupName#workTitle#versionLabel#exemplarLabel#online#lang")
         cat = t.catalog
         catalog_row(base, citation, exemplar, online) =
@@ -248,10 +254,10 @@ function write_analysis(outdir::AbstractString, t::HomericText, analyses::Vector
         for (name, scheme, label) in LAYERS
             catalog_row(cat.urn * "." * name, cat.citation * "/" * scheme, label, !isempty(layers[name]))
         end
-        println(io)
 
-        println(io, "#!ctsdata")
         for entries in (source, tokens, (layers[name] for (name, _, _) in LAYERS)...)
+            isempty(entries) && continue
+            write_block_header(io, "ctsdata")
             for (u, text) in entries
                 write_row(io, [u, text])
             end
@@ -261,7 +267,7 @@ function write_analysis(outdir::AbstractString, t::HomericText, analyses::Vector
     for (file, rel, left, right) in INDEXES
         open(joinpath(outdir, file * ".cex"), "w") do io
             write_header(io, t, "Homeric Meter: $(t.catalog.work), $file")
-            println(io, "#!$file")
+            write_block_header(io, file)
             write_row(io, [left, right])
             for (a, r, b) in relations
                 r == rel && write_row(io, [a, b])

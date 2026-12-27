@@ -29,6 +29,36 @@ end
 
 cex_blocks(bs::Vector{CexBlock}, name::AbstractString) = filter(b -> b.name == name, bs)
 
+"""Whether a URN identifies an object in a CITE2 collection."""
+function is_cite_object(u::AbstractString)
+    m = match(r"^urn:cite2:[^:\s]+:[^:.\s@,\-]+(?:\.[^:.\s@,\-]+)?\:([^:\s@.,\-]+(?:-[^:\s@.,\-]+)?)(?:@([^@\s]+))?$", u)
+    isnothing(m) && return false
+    selector = String(m.captures[1])
+    isnothing(m.captures[2]) || (!occursin('-', selector) && selector != "null")
+end
+
+function is_relation_endpoint(u::AbstractString)
+    startswith(u, "urn:cite2:") && return is_cite_object(u)
+    occursin(r"^urn:cts:[^:\s]+:[^:\s]+:\S*$", u)
+end
+
+"""Read subject, relationship type, and object triples from all CITE Relations blocks."""
+function cite_relations(bs::Vector{CexBlock})
+    result = Tuple{String,String,String}[]
+    for b in cex_blocks(bs, "citerelations")
+        for row in b.lines
+            f = String.(split(row, '#'; keepempty=true))
+            length(f) == 3 || throw(ArgumentError("Malformed CITE relation: $row"))
+            for u in (f[1], f[3])
+                is_relation_endpoint(u) || throw(ArgumentError("Invalid CITE relation endpoint: $u"))
+            end
+            is_cite_object(f[2]) || throw(ArgumentError("Invalid CITE relationship type: $(f[2])"))
+            push!(result, (f[1], f[2], f[3]))
+        end
+    end
+    result
+end
+
 function split_cts(u::AbstractString)
     p = split(u, ':'; limit=5)
     length(p) == 5 && p[1] == "urn" && p[2] == "cts" || throw(ArgumentError("Invalid CTS URN: $u"))

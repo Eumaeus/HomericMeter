@@ -150,14 +150,27 @@ function validate_output(outdir::AbstractString)
         end
     end
 
-    relations = Tuple{String,String,String}[]
-    for b in cex_blocks(bs, "relations")
-        for row in b.lines
-            f = String.(split(row, '#'; keepempty=true))
-            check(length(f) == 3, "malformed relation $row")
-            push!(relations, (f[1], f[2], f[3]))
+    seen_texts = Set{String}()
+    for b in cex_blocks(bs, "ctsdata")
+        isempty(b.lines) && continue
+        bases = Set(first(split_cts(first(split(row, '#'; limit=2)))) for row in b.lines)
+        check(length(bases) == 1, "CTS data block contains multiple versions or exemplars")
+        base = only(bases)
+        check(!(base in seen_texts), "multiple CTS data blocks for $base")
+        push!(seen_texts, base)
+    end
+
+    check(isempty(cex_blocks(bs, "relations")), "expected #!citerelations; regenerate the output")
+    check(!isempty(cex_blocks(bs, "citerelations")), "missing #!citerelations block")
+    definitions = String[]
+    for b in cex_blocks(bs, "citecollections")
+        for row in b.lines[2:end]
+            f = split(row, '#'; keepempty=true)
+            String(f[1]) == RELATION_COLLECTION_URN && push!(definitions, length(f) > 1 ? String(f[2]) : "")
         end
     end
+    check(definitions == ["Metrical Relations"], "expected one Metrical Relations collection")
+    relations = cite_relations(bs)
     check(length(unique(relations)) == length(relations), "duplicate relations")
 
     function metrical_candidate(u)
@@ -171,7 +184,7 @@ function validate_output(outdir::AbstractString)
 
     byrel = Dict{String,Vector{Pair{String,String}}}()
     for (a, r, b) in relations
-        check(haskey(ids, r) && startswith(r, "urn:cite2:homericmeter:relationTypes."), "unknown relation type $r")
+        check(haskey(ids, r) && startswith(r, RELATION_COLLECTION_URN), "unknown relation type $r")
         aa, bb = expand(a), expand(b)
         check(!isempty(aa), "missing relation subject $a")
         check(!isempty(bb), "missing relation object $b")
