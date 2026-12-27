@@ -133,7 +133,9 @@ Since the *Iliad* is about 16,600 lines, we may not be able to process it all at
 
 I have LM Studio and am running qwen/qwen4-35b-a3b locally on my 48gb Macbook Pro. I am unfamiliar with using the API for a local LLM, but if you could guide me, I could process the *Iliad* and *Odyssey* (and ideally, ultimately, the Homeric hymns) locally. Perhaps some scrips that would feed poetry to the model piece-by-piece, collect and assemble the resulting content? 
 
+---
 
+Yes `allen.syll:1.1.a1.foot1.syl3` is ideal. You and I clearly think alike about URNs. And also yes. The metrical syllable `να` combining the junction of `μῆνιν ἄειδε` should be indexed to both `μῆνιν` and `ἄειδε`. The principle of CTS is that "you always get what you ask for". So if I ask "what metrical syllables include `μῆνιν`" I should get a correct answer, and if I ask "what syllables include `ἄειδε`" I should also get a correct answer.
 
 
 
