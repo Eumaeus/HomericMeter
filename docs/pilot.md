@@ -35,7 +35,7 @@ A hymn uses its own line reference, such as `137a.a1.foot1.syl1`. Derived catalo
 
 Each output directory contains:
 
-- `analysis.cex`: copies of the selected source lines and tokens, all derived texts, CITE2 annotation collections, and canonical typed relations in `#!citerelations`.
+- `analysis.cex`: copies of the selected source lines and tokens, all derived texts, CITE2 annotation collections, and canonical typed relations in `#!citerelation`.
 - `token_syllable.cex`: every word token linked to every syllable containing any of its letters.
 - `syllable_foot.cex`: every syllable linked to its foot, cited as a parent passage in `.syll`.
 - `token_nucleus.cex`: words linked only to syllables containing their vowel nuclei, for queries about a word's metrical pattern.
@@ -49,17 +49,17 @@ Every `#!…` header after the beginning of a generated file is preceded by one 
 
 ### CITE Relations
 
-A `#!citerelations` block contains any number of triples, one per line, with no column-header row:
+A `#!citerelation` block contains any number of triples, one per line, with no column-header row:
 
 ```text
-#!citerelations
+#!citerelation
 urn:cts:greekLit:tlg0012.tlg001.allen.meter:1.1.a1#urn:cite2:homericmeter:metricalRelations.v1:analysisOf#urn:cts:greekLit:tlg0012.tlg001.allen:1.1
 urn:cite2:homericmeter:boundaries.v1:tlg0012_tlg001_allen_1#urn:cite2:homericmeter:metricalRelations.v1:annotates#urn:cts:greekLit:tlg0012.tlg001.allen.syll:1.1.a1.foot1.syl2
 ```
 
-The first and third fields identify the subject and object. Each can be a CTS URN or a CITE2 URN identifying an object in a collection. The middle field is a CITE2 URN identifying a relationship type. All relationship types in this project belong to `urn:cite2:homericmeter:metricalRelations.v1:`, the **Metrical Relations** collection, whose objects have `urn`, `label`, and `description` fields. Every poem's output includes the same collection so that each file is self-contained. Readers combine all `#!citerelations` blocks in a file.
+The first and third fields identify the subject and object. Each can be a CTS URN or a CITE2 URN identifying an object in a collection. The middle field is a CITE2 URN identifying a relationship type. All relationship types in this project belong to `urn:cite2:homericmeter:metricalRelations.v1:`, the **Metrical Relations** collection, whose objects have `urn`, `label`, and `description` fields. Every poem's output includes the same collection so that each file is self-contained. Readers combine all `#!citerelation` blocks in a file.
 
-The CITE Relations section of the cite-architecture.js API documentation is unfinished; this format follows the project's specification and the delimiter and triple order used by the [CITE Relations library](https://github.com/cite-architecture/citerelations). CiteEXchange.jl 0.10 recognizes `#!relations` and `#!citerelationset`, but rejects `#!citerelations`. CitableCorpus.jl uses CiteEXchange.jl and therefore also rejects the complete file; it can load the CTS passages after the `#!citerelations` block is removed. HomericMeter's own readers, Dramaturg.jl's CTS loader, and cite-architecture.js can read the new files.
+The CITE Relations section of the cite-architecture.js API documentation is unfinished; this format follows the project's specification and the delimiter and triple order used by the [CITE Relations library](https://github.com/cite-architecture/citerelations). CiteEXchange.jl 0.10 recognizes `#!relations` and `#!citerelationset`, but rejects `#!citerelation`. CitableCorpus.jl uses CiteEXchange.jl and therefore also rejects the complete file; it can load the CTS passages after the `#!citerelation` block is removed. HomericMeter's own readers, Dramaturg.jl's CTS loader, and cite-architecture.js can read the new files.
 
 ### Defaults used for undecided conventions
 
@@ -71,7 +71,7 @@ The CITE Relations section of the cite-architecture.js API documentation is unfi
 - **Syllabification.** Consonants before the first vowel join the first syllable. Consonants after the last vowel join the last syllable. A single consonant between vowels joins the following syllable, including across word boundaries. For a cluster between vowels, the following syllable takes the longest ending portion that is a recognized Greek onset, up to three consonants; the rest joins the preceding syllable. The recognized onsets are listed in `permissible_onset` in `src/analysis.jl`.
 - **Caesurae.** Every internal boundary between word tokens is recorded as a caesura within a foot or a metrical diaeresis between feet. The primary break is the first caesura starting from the third foot. The meter display marks only this primary break with `:`.
 - **Half-lines.** Half-lines concatenate the syllables on either side of the primary break. If no primary break exists, `half1` contains the whole line and the candidate records `primaryBreak` as `none`.
-- **Relations.** `#!citerelations` is the canonical link format; two-column indexes are exported as separate files.
+- **Relations.** `#!citerelation` is the canonical link format; two-column indexes are exported as separate files.
 
 ## Scanning and phenomena
 

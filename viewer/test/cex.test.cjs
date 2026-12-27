@@ -117,7 +117,7 @@ test('reads separate CTS blocks and multiple CITE Relations blocks', () => {
     relation,
     'urn:cite2:hmt:vaimg.v1:VA012RN_0013@0.0611,0.2252,0.4675,0.0901'
   ];
-  const multiple = C.parseCEX(content + '\n#!citerelations\n' + extra.join('#') + '\n');
+  const multiple = C.parseCEX(content + '\n#!citerelation\n' + extra.join('#') + '\n');
   assert.deepEqual(multiple.citeRelations.at(-1), extra);
   assert.equal(multiple.citeRelations.length, f.citeRelations.length + 1);
 
@@ -128,7 +128,7 @@ test('reads separate CTS blocks and multiple CITE Relations blocks', () => {
   assert.equal(c.feet.size, c.syllables.length);
   assert.equal(c.quantities.size, c.syllables.length);
 
-  const legacy = C.parseCEX(content.replace('\n#!citerelations\n', '\n#!relations\n')
+  const legacy = C.parseCEX(content.replace('\n#!citerelation\n', '\n#!relations\n')
     .replaceAll('metricalRelations', 'relationTypes'));
   assert.deepEqual(legacy.relations, f.relations);
   assert.deepEqual(legacy.warnings, []);
@@ -140,6 +140,6 @@ test('rejects malformed CITE Relations', () => {
   for (const row of [`${a}#${r}`, `${a}#${r}#${a}#extra`, `invalid#${r}#${a}`,
                      `${a}#${a}#${a}`, `${a}#urn:cite2:homericmeter:metricalRelations.v1:#${a}`,
                      `${a}#${r}#`]) {
-    assert.throws(() => C.parseCEX('#!citerelations\n' + row + '\n', 'bad.cex'), /bad\.cex, line 2/);
+    assert.throws(() => C.parseCEX('#!citerelation\n' + row + '\n', 'bad.cex'), /bad\.cex, line 2/);
   }
 });

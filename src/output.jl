@@ -237,7 +237,7 @@ function write_analysis(outdir::AbstractString, t::HomericText, analyses::Vector
                 write_row(io, row)
             end
         end
-        write_block_header(io, "citerelations")
+        write_block_header(io, "citerelation")
         for (a, r, b) in relations
             write_row(io, [a, relation_urn(r), b])
         end

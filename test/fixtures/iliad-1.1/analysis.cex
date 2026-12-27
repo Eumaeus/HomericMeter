@@ -116,7 +116,7 @@ urn:cite2:homericmeter:metricalRelations.v1.description:#description#String#
 
 #!citedata
 urn#label#sourceFile#sourceSha256#tokenFile#tokenSha256#codeVersion#codeSha256#rulesVersion#weightsVersion#weights#normalizationVersion#candidateRetention#timestamp
-urn:cite2:homericmeter:runs.v1:tlg0012_tlg001_allen_1#run_e3ee250cc5e145dc#homer_iliad.cex#3b7e05442066632798d59eae5e5ab4e2be86705e12b3f819755585b91d3996f2#Iliad_tokenized.cex#fc36e45e0f6ca120ec6d7ec467cd31fa7e78559cb982a1b5d71bae3af9016735#0.1.0#14335f17ab01dfa4e85cf70201e0ab729bf5b6894a330505e5b7b75872dfadda#baseline-1#baseline-weights-1#correption=1;synizesis=1;fifth_foot_spondee=1;forced_lengthening=15#greek-nfd-lunate-1#all#
+urn:cite2:homericmeter:runs.v1:tlg0012_tlg001_allen_1#run_c39bb2a8cca790aa#homer_iliad.cex#3b7e05442066632798d59eae5e5ab4e2be86705e12b3f819755585b91d3996f2#Iliad_tokenized.cex#fc36e45e0f6ca120ec6d7ec467cd31fa7e78559cb982a1b5d71bae3af9016735#0.1.0#7ebdf5cc09726a8fd7db89b1dd95f88e5dc93eca49e671ba9c9a4bb92b3a4c77#baseline-1#baseline-weights-1#correption=1;synizesis=1;fifth_foot_spondee=1;forced_lengthening=15#greek-nfd-lunate-1#all#
 
 #!citedata
 urn#label#line#status#reason#candidateCount#run
@@ -270,7 +270,7 @@ urn:cite2:homericmeter:metricalRelations.v1:hasQuantity#hasQuantity#Syllable cor
 urn:cite2:homericmeter:metricalRelations.v1:consistsOf#consistsOf#Foot or half-line consists of a range of syllables
 urn:cite2:homericmeter:metricalRelations.v1:annotates#annotates#Annotation record describes a text passage
 
-#!citerelations
+#!citerelation
 urn:cts:greekLit:tlg0012.tlg001.allen.meter:1.1.a1#urn:cite2:homericmeter:metricalRelations.v1:analysisOf#urn:cts:greekLit:tlg0012.tlg001.allen:1.1
 urn:cts:greekLit:tlg0012.tlg001.allen.syll:1.1.a1.foot1.syl1#urn:cite2:homericmeter:metricalRelations.v1:inFoot#urn:cts:greekLit:tlg0012.tlg001.allen.syll:1.1.a1.foot1
 urn:cts:greekLit:tlg0012.tlg001.allen.syll:1.1.a1.foot1.syl1#urn:cite2:homericmeter:metricalRelations.v1:hasQuantity#urn:cts:greekLit:tlg0012.tlg001.allen.quant:1.1.a1.foot1.syl1

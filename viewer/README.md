@@ -22,7 +22,7 @@ The viewer recognizes files by their CEX contents and joins poems by CTS URN:
 - Combined analyses, such as `data/pilot/tlg0012_tlg001_allen/analysis.cex`. Each of these files is sufficient to display its lines.
 - The four separate indexes: `token_syllable.cex`, `syllable_foot.cex`, `token_nucleus.cex`, and `syllable_quantity.cex`. Load these together with their analysis.
 
-The viewer combines multiple `#!ctsdata` blocks and reads `#!citerelations` triples whose relationship types belong to the **Metrical Relations** collection (`urn:cite2:homericmeter:metricalRelations.v1:`). Expand **CITE Relations** below an analysis to see each relation for the selected candidate, with the definitions from the loaded collection. The viewer also reads previously generated pilot files that use `#!relations` and the `relationTypes` collection.
+The viewer combines multiple `#!ctsdata` blocks and reads `#!citerelation` triples whose relationship types belong to the **Metrical Relations** collection (`urn:cite2:homericmeter:metricalRelations.v1:`). Expand **CITE Relations** below an analysis to see each relation for the selected candidate, with the definitions from the loaded collection. The viewer also reads previously generated pilot files that use `#!relations` and the `relationTypes` collection.
 
 Source texts and tokens can be viewed without a metrical analysis. Such lines are labeled **No analysis loaded**, while lines for which the scanner found no hexameter are labeled **Unscanned**. If two loaded analyses cover the same line, the more recently loaded analysis replaces the earlier one for that line, because candidate identifiers are specific to a release.
 

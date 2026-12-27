@@ -143,7 +143,7 @@
         if (fields.length !== 2) fail('index record must have two fields.');
         file.relations.push([fields[0], INDEXES[block], fields[1]]);
         useful++;
-      } else if (block === 'citerelations') {
+      } else if (block === 'citerelation') {
         const fields = row.split('#');
         if (fields.length !== 3) fail('relation record must have three fields.');
         const isCiteObject = u => {

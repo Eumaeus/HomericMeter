@@ -194,12 +194,12 @@ end
         @test counts.lines == 4
         content = read(path, String)
 
-        # CiteEXchange.jl 0.10 does not recognize the #!citerelations header.
+        # CiteEXchange.jl 0.10 does not recognize the #!citerelation header.
         # Load the remaining blocks with the Julia CITE libraries.
         bs = HM.read_cex(path)
         @test_throws DomainError CiteEXchange.blocks(content)
         @test_throws DomainError CitableBase.fromcex(content, CitableTextCorpus; delimiter="#")
-        without_relations = join([join(["#!" * b.name, b.lines...], "\n") for b in bs if b.name != "citerelations"], "\n\n")
+        without_relations = join([join(["#!" * b.name, b.lines...], "\n") for b in bs if b.name != "citerelation"], "\n\n")
         @test length(CiteEXchange.blocks(without_relations)) == length(bs) - 1
         lib = CitableBase.fromcex(without_relations, CitableTextCorpus; delimiter="#")
         @test length(lib) == sum(length(b.lines) for b in HM.cex_blocks(bs, "ctsdata"))
@@ -226,6 +226,7 @@ end
             @test all(row -> first(HM.split_cts(first(split(row, '#'; limit=2)))) == ILIAD * suffix, b.lines)
         end
 
+        @test occursin("\n\n#!citerelation\n", content)
         @test isempty(HM.cex_blocks(bs, "relations"))
         relations = HM.cite_relations(bs)
         @test !isempty(relations)
@@ -289,11 +290,11 @@ end
     a = "urn:cite2:homericmeter:phenomena.v1:p1"
     b = "urn:cite2:hmt:vaimg.v1:VA012RN_0013@0.0611,0.2252,0.4675,0.0901"
     c = "$ILIAD:1.1"
-    triples = HM.cite_relations(HM.parse_cex("#!citerelations\n$a#$r#$c\n\n#!citerelations\n$c#$r#$b\n"))
+    triples = HM.cite_relations(HM.parse_cex("#!citerelation\n$a#$r#$c\n\n#!citerelation\n$c#$r#$b\n"))
     @test triples == [(a, r, c), (c, r, b)]
     for row in ("$a#$r", "$a#$r#$c#extra", "invalid#$r#$c", "$a#$c#$c",
                 "$a#urn:cite2:homericmeter:metricalRelations.v1:#$c", "$a#$r#")
-        @test_throws ArgumentError HM.cite_relations(HM.parse_cex("#!citerelations\n$row\n"))
+        @test_throws ArgumentError HM.cite_relations(HM.parse_cex("#!citerelation\n$row\n"))
     end
 end
 

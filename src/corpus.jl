@@ -45,7 +45,7 @@ end
 """Read subject, relationship type, and object triples from all CITE Relations blocks."""
 function cite_relations(bs::Vector{CexBlock})
     result = Tuple{String,String,String}[]
-    for b in cex_blocks(bs, "citerelations")
+    for b in cex_blocks(bs, "citerelation")
         for row in b.lines
             f = String.(split(row, '#'; keepempty=true))
             length(f) == 3 || throw(ArgumentError("Malformed CITE relation: $row"))

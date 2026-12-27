@@ -116,7 +116,7 @@ urn:cite2:homericmeter:metricalRelations.v1.description:#description#String#
 
 #!citedata
 urn#label#sourceFile#sourceSha256#tokenFile#tokenSha256#codeVersion#codeSha256#rulesVersion#weightsVersion#weights#normalizationVersion#candidateRetention#timestamp
-urn:cite2:homericmeter:runs.v1:tlg0013_tlg002_fucex_1#run_07c9bbc770d33cdf#hymn-2-demeter.cex#aa936f1e26f9d8f4033a2c1c740d633b26f7a4a483369d7c91c4bfff705f62f6#2_Demeter_tokenized.cex#6e22247542662aa4ee82bde37a9e121ced1fa3a93e6e10d0931b6e0d7b97fe4c#0.1.0#14335f17ab01dfa4e85cf70201e0ab729bf5b6894a330505e5b7b75872dfadda#baseline-1#baseline-weights-1#correption=1;synizesis=1;fifth_foot_spondee=1;forced_lengthening=15#greek-nfd-lunate-1#all#
+urn:cite2:homericmeter:runs.v1:tlg0013_tlg002_fucex_1#run_0988e7d0102a1f17#hymn-2-demeter.cex#aa936f1e26f9d8f4033a2c1c740d633b26f7a4a483369d7c91c4bfff705f62f6#2_Demeter_tokenized.cex#6e22247542662aa4ee82bde37a9e121ced1fa3a93e6e10d0931b6e0d7b97fe4c#0.1.0#7ebdf5cc09726a8fd7db89b1dd95f88e5dc93eca49e671ba9c9a4bb92b3a4c77#baseline-1#baseline-weights-1#correption=1;synizesis=1;fifth_foot_spondee=1;forced_lengthening=15#greek-nfd-lunate-1#all#
 
 #!citedata
 urn#label#line#status#reason#candidateCount#run
@@ -527,7 +527,7 @@ urn:cite2:homericmeter:metricalRelations.v1:hasQuantity#hasQuantity#Syllable cor
 urn:cite2:homericmeter:metricalRelations.v1:consistsOf#consistsOf#Foot or half-line consists of a range of syllables
 urn:cite2:homericmeter:metricalRelations.v1:annotates#annotates#Annotation record describes a text passage
 
-#!citerelations
+#!citerelation
 urn:cts:greekLit:tlg0013.tlg002.fucex.meter:1.a1#urn:cite2:homericmeter:metricalRelations.v1:analysisOf#urn:cts:greekLit:tlg0013.tlg002.fucex:1
 urn:cts:greekLit:tlg0013.tlg002.fucex.syll:1.a1.foot1.syl1#urn:cite2:homericmeter:metricalRelations.v1:inFoot#urn:cts:greekLit:tlg0013.tlg002.fucex.syll:1.a1.foot1
 urn:cts:greekLit:tlg0013.tlg002.fucex.syll:1.a1.foot1.syl1#urn:cite2:homericmeter:metricalRelations.v1:hasQuantity#urn:cts:greekLit:tlg0013.tlg002.fucex.quant:1.a1.foot1.syl1

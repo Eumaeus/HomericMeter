@@ -160,8 +160,8 @@ function validate_output(outdir::AbstractString)
         push!(seen_texts, base)
     end
 
-    check(isempty(cex_blocks(bs, "relations")), "expected #!citerelations; regenerate the output")
-    check(!isempty(cex_blocks(bs, "citerelations")), "missing #!citerelations block")
+    check(isempty(cex_blocks(bs, "relations")), "expected #!citerelation; regenerate the output")
+    check(!isempty(cex_blocks(bs, "citerelation")), "missing #!citerelation block")
     definitions = String[]
     for b in cex_blocks(bs, "citecollections")
         for row in b.lines[2:end]
