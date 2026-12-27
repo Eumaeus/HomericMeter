@@ -214,3 +214,10 @@ footer { color: var(--muted); font-size: 12px; padding: 4px 0; }
   main { padding: 0; }
   .line-card { break-inside: avoid; box-shadow: none; }
 }
+
+@media (max-width: 600px) {
+  .cite-relations table, .cite-relations tbody, .cite-relations tr, .cite-relations td { display: block; width: 100%; box-sizing: border-box; }
+  .cite-relations thead { display: none; }
+  .cite-relations tr { padding: 6px 0; border-bottom: 1px solid #eee9dd; }
+  .cite-relations td { border-bottom: 0; padding: 4px 8px; }
+}

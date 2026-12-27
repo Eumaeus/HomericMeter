@@ -59,7 +59,7 @@ urn:cite2:homericmeter:boundaries.v1:tlg0012_tlg001_allen_1#urn:cite2:homericmet
 
 The first and third fields identify the subject and object. Each can be a CTS URN or a CITE2 URN identifying an object in a collection. The middle field is a CITE2 URN identifying a relationship type. All relationship types in this project belong to `urn:cite2:homericmeter:metricalRelations.v1:`, the **Metrical Relations** collection, whose objects have `urn`, `label`, and `description` fields. Every poem's output includes the same collection so that each file is self-contained. Readers combine all `#!citerelations` blocks in a file.
 
-The CITE Relations section of the cite-architecture.js API documentation is unfinished; this format follows the project's specification and the delimiter and triple order used by the [CITE Relations library](https://github.com/cite-architecture/citerelations). CiteEXchange.jl 0.10 recognizes `#!relations` and `#!citerelationset`, but its strict block reader rejects `#!citerelations`. The Julia CitableCorpus reader can still load the CTS passages.
+The CITE Relations section of the cite-architecture.js API documentation is unfinished; this format follows the project's specification and the delimiter and triple order used by the [CITE Relations library](https://github.com/cite-architecture/citerelations). CiteEXchange.jl 0.10 recognizes `#!relations` and `#!citerelationset`, but rejects `#!citerelations`. CitableCorpus.jl uses CiteEXchange.jl and therefore also rejects the complete file; it can load the CTS passages after the `#!citerelations` block is removed. HomericMeter's own readers, Dramaturg.jl's CTS loader, and cite-architecture.js can read the new files.
 
 ### Defaults used for undecided conventions
 

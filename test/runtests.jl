@@ -194,19 +194,20 @@ end
         @test counts.lines == 4
         content = read(path, String)
 
-        # Load with the Julia CITE libraries.
-        lib = CitableBase.fromcex(content, CitableTextCorpus; delimiter="#")
-        @test length(lib) == sum(length(b.lines) for b in HM.cex_blocks(HM.read_cex(path), "ctsdata"))
+        # CiteEXchange.jl 0.10 does not recognize the #!citerelations header.
+        # Load the remaining blocks with the Julia CITE libraries.
+        bs = HM.read_cex(path)
+        @test_throws DomainError CiteEXchange.blocks(content)
+        @test_throws DomainError CitableBase.fromcex(content, CitableTextCorpus; delimiter="#")
+        without_relations = join([join(["#!" * b.name, b.lines...], "\n") for b in bs if b.name != "citerelations"], "\n\n")
+        @test length(CiteEXchange.blocks(without_relations)) == length(bs) - 1
+        lib = CitableBase.fromcex(without_relations, CitableTextCorpus; delimiter="#")
+        @test length(lib) == sum(length(b.lines) for b in HM.cex_blocks(bs, "ctsdata"))
         foot = CitableBase.urncontains(CtsUrn("$ILIAD.syll:1.1.a1.foot1"), lib)
         @test [CitableCorpus.text(p) for p in foot] == ["μη", "νι", "να"]
-        bs = HM.read_cex(path)
         for row in only(HM.cex_blocks(bs, "ctscatalog")).lines[2:end]
             @test CitableBase.fromcex(row, CatalogedText; delimiter="#") isa CatalogedText
         end
-        # CiteEXchange.jl 0.10 does not recognize the #!citerelations header.
-        @test_throws DomainError CiteEXchange.blocks(content)
-        without_relations = join([join(["#!" * b.name, b.lines...], "\n") for b in bs if b.name != "citerelations"], "\n\n")
-        @test length(CiteEXchange.blocks(without_relations)) == length(bs) - 1
 
         for file in readdir(dir; join=true)
             lines = split(read(file, String), '\n')
@@ -274,7 +275,7 @@ end
         @test validate_output(dir) == counts
 
         # Validate relationship definitions and the grouping of CTS passages.
-        write(path, replace(content, "$(HM.relation_urn("analysisOf"))#" => "$(HM.relation_urn("undefined"))#"))
+        write(path, replace(content, "#$(HM.relation_urn("analysisOf"))#" => "#$(HM.relation_urn("undefined"))#"))
         @test_throws ArgumentError validate_output(dir)
         write(path, replace(content, "\n#!ctsdata\n$ILIAD.tok:" => "\n$ILIAD.tok:"; count=1))
         @test_throws ArgumentError validate_output(dir)
